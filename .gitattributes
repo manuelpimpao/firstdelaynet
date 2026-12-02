@@ -1,0 +1,9 @@
+*.parquet filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.joblib filter=lfs diff=lfs merge=lfs -text
+*.pkl filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+models/manifest.json -text
+models/sequence_lstm_preprocessing_contract.json -text
+models/snapshot_scaler.json -text
+models/teacher_preprocessing_contract.json -text

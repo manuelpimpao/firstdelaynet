@@ -1,0 +1,1288 @@
+{
+  "eligible_cases": 7146,
+  "delayed_cases": 3423,
+  "observed_clean_cases": 3723,
+  "models": {
+    "primary_soft_full": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.24,
+        "first_alarms": 3920,
+        "correct_interval_first_alarms": 2013,
+        "wrong_interval_first_alarms": 926,
+        "clean_case_first_alarms": 981,
+        "delayed_cases_without_alarm": 484,
+        "clean_case_alarm_fraction": 0.2634971796937953,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.355083333333333,
+          "mean": 12.783790337804273,
+          "p25": 6.0147,
+          "p75": 13.744883333333332
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.664966666666666,
+          "mean": 52.77817584865044,
+          "p25": 11.834083333333332,
+          "p75": 23.833066666666664
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2013,
+          "1": 2013,
+          "5": 1996,
+          "10": 1746,
+          "15": 948
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2013,
+            "fp": 1907,
+            "fn": 1410,
+            "precision": 0.5135204081632653,
+            "recall": 0.5880806310254163,
+            "f1": 0.5482772708702165
+          },
+          "1": {
+            "tp": 1950,
+            "fp": 1970,
+            "fn": 1473,
+            "precision": 0.49744897959183676,
+            "recall": 0.5696757230499562,
+            "f1": 0.5311180716328476
+          },
+          "5": {
+            "tp": 1590,
+            "fp": 2330,
+            "fn": 1833,
+            "precision": 0.40561224489795916,
+            "recall": 0.4645048203330412,
+            "f1": 0.433065504562168
+          },
+          "10": {
+            "tp": 1084,
+            "fp": 2836,
+            "fn": 2339,
+            "precision": 0.27653061224489794,
+            "recall": 0.31668127373648847,
+            "f1": 0.29524717417949065
+          },
+          "15": {
+            "tp": 428,
+            "fp": 3492,
+            "fn": 2995,
+            "precision": 0.10918367346938776,
+            "recall": 0.12503651767455448,
+            "f1": 0.11657360751736348
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.35,
+        "first_alarms": 3606,
+        "correct_interval_first_alarms": 2092,
+        "wrong_interval_first_alarms": 681,
+        "clean_case_first_alarms": 833,
+        "delayed_cases_without_alarm": 650,
+        "clean_case_alarm_fraction": 0.2237442922374429,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.266625,
+          "mean": 11.560519717973232,
+          "p25": 5.573525,
+          "p75": 15.275033333333333
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.581775,
+          "mean": 50.51208144518802,
+          "p25": 11.832145833333334,
+          "p75": 31.876133333333332
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2092,
+          "1": 2092,
+          "5": 2061,
+          "10": 1761,
+          "15": 991
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2092,
+            "fp": 1514,
+            "fn": 1331,
+            "precision": 0.5801442041042707,
+            "recall": 0.6111598013438504,
+            "f1": 0.5952482572200882
+          },
+          "1": {
+            "tp": 2023,
+            "fp": 1583,
+            "fn": 1400,
+            "precision": 0.5610094287298946,
+            "recall": 0.591002044989775,
+            "f1": 0.5756153080096742
+          },
+          "5": {
+            "tp": 1609,
+            "fp": 1997,
+            "fn": 1814,
+            "precision": 0.4462007764836384,
+            "recall": 0.4700555068653228,
+            "f1": 0.45781761274719024
+          },
+          "10": {
+            "tp": 1107,
+            "fp": 2499,
+            "fn": 2316,
+            "precision": 0.3069883527454243,
+            "recall": 0.32340052585451357,
+            "f1": 0.31498079385403327
+          },
+          "15": {
+            "tp": 526,
+            "fp": 3080,
+            "fn": 2897,
+            "precision": 0.14586799778147533,
+            "recall": 0.15366637452527024,
+            "f1": 0.14966567079243134
+          }
+        }
+      }
+    },
+    "observed_only_hard": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.36,
+        "first_alarms": 3543,
+        "correct_interval_first_alarms": 1247,
+        "wrong_interval_first_alarms": 1088,
+        "clean_case_first_alarms": 1208,
+        "delayed_cases_without_alarm": 1088,
+        "clean_case_alarm_fraction": 0.32446951383293043,
+        "lead_to_archived_plan_minutes": {
+          "median": 4.793283333333333,
+          "mean": 8.813289641807003,
+          "p25": 2.6538916666666665,
+          "p75": 12.349225
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 10.333216666666667,
+          "mean": 39.98329000267308,
+          "p25": 5.0,
+          "p75": 19.665416666666665
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1247,
+          "1": 1247,
+          "5": 1202,
+          "10": 631,
+          "15": 422
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1247,
+            "fp": 2296,
+            "fn": 2176,
+            "precision": 0.3519616144510302,
+            "recall": 0.3643003213555361,
+            "f1": 0.35802469135802467
+          },
+          "1": {
+            "tp": 1131,
+            "fp": 2412,
+            "fn": 2292,
+            "precision": 0.31922099915325997,
+            "recall": 0.33041191936897457,
+            "f1": 0.32472006890611543
+          },
+          "5": {
+            "tp": 590,
+            "fp": 2953,
+            "fn": 2833,
+            "precision": 0.16652554332486594,
+            "recall": 0.17236342389716622,
+            "f1": 0.16939420040195233
+          },
+          "10": {
+            "tp": 445,
+            "fp": 3098,
+            "fn": 2978,
+            "precision": 0.1255997742026531,
+            "recall": 0.13000292141396436,
+            "f1": 0.12776342233706575
+          },
+          "15": {
+            "tp": 229,
+            "fp": 3314,
+            "fn": 3194,
+            "precision": 0.0646344905447361,
+            "recall": 0.06690037978381537,
+            "f1": 0.06574791846109676
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.77,
+        "first_alarms": 789,
+        "correct_interval_first_alarms": 318,
+        "wrong_interval_first_alarms": 99,
+        "clean_case_first_alarms": 372,
+        "delayed_cases_without_alarm": 3006,
+        "clean_case_alarm_fraction": 0.0999194198227236,
+        "lead_to_archived_plan_minutes": {
+          "median": 16.437975,
+          "mean": 14.022961477987423,
+          "p25": 3.530408333333333,
+          "p75": 21.874704166666668
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 56.28158333333333,
+          "mean": 108.64586734800837,
+          "p25": 5.0,
+          "p75": 167.70076666666665
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 318,
+          "1": 318,
+          "5": 299,
+          "10": 217,
+          "15": 210
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 318,
+            "fp": 471,
+            "fn": 3105,
+            "precision": 0.40304182509505704,
+            "recall": 0.09290096406660824,
+            "f1": 0.150997150997151
+          },
+          "1": {
+            "tp": 293,
+            "fp": 496,
+            "fn": 3130,
+            "precision": 0.37135614702154623,
+            "recall": 0.08559742915571136,
+            "f1": 0.13912630579297247
+          },
+          "5": {
+            "tp": 217,
+            "fp": 572,
+            "fn": 3206,
+            "precision": 0.2750316856780735,
+            "recall": 0.06339468302658487,
+            "f1": 0.1030389363722697
+          },
+          "10": {
+            "tp": 205,
+            "fp": 584,
+            "fn": 3218,
+            "precision": 0.2598225602027883,
+            "recall": 0.05988898626935437,
+            "f1": 0.09734093067426401
+          },
+          "15": {
+            "tp": 170,
+            "fp": 619,
+            "fn": 3253,
+            "precision": 0.21546261089987326,
+            "recall": 0.04966403739409874,
+            "f1": 0.08072174738841406
+          }
+        }
+      }
+    },
+    "catboost_observed19_hard": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.3,
+        "first_alarms": 3843,
+        "correct_interval_first_alarms": 1310,
+        "wrong_interval_first_alarms": 1166,
+        "clean_case_first_alarms": 1367,
+        "delayed_cases_without_alarm": 947,
+        "clean_case_alarm_fraction": 0.36717700778941714,
+        "lead_to_archived_plan_minutes": {
+          "median": 4.996358333333333,
+          "mean": 8.801934287531807,
+          "p25": 2.8820083333333333,
+          "p75": 12.027474999999999
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 11.83185,
+          "mean": 33.95576643765904,
+          "p25": 5.0,
+          "p75": 18.988754166666666
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1310,
+          "1": 1310,
+          "5": 1294,
+          "10": 713,
+          "15": 450
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1310,
+            "fp": 2533,
+            "fn": 2113,
+            "precision": 0.34087952120739007,
+            "recall": 0.3827052293309962,
+            "f1": 0.3605835397742912
+          },
+          "1": {
+            "tp": 1209,
+            "fp": 2634,
+            "fn": 2214,
+            "precision": 0.31459797033567527,
+            "recall": 0.3531989482909728,
+            "f1": 0.33278282411230387
+          },
+          "5": {
+            "tp": 652,
+            "fp": 3191,
+            "fn": 2771,
+            "precision": 0.1696591204787926,
+            "recall": 0.19047619047619047,
+            "f1": 0.17946600605560142
+          },
+          "10": {
+            "tp": 476,
+            "fp": 3367,
+            "fn": 2947,
+            "precision": 0.12386156648451731,
+            "recall": 0.1390593047034765,
+            "f1": 0.13102119460500963
+          },
+          "15": {
+            "tp": 221,
+            "fp": 3622,
+            "fn": 3202,
+            "precision": 0.057507155867811605,
+            "recall": 0.06456324861232837,
+            "f1": 0.06083126892375447
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.76,
+        "first_alarms": 842,
+        "correct_interval_first_alarms": 266,
+        "wrong_interval_first_alarms": 140,
+        "clean_case_first_alarms": 436,
+        "delayed_cases_without_alarm": 3017,
+        "clean_case_alarm_fraction": 0.11710985764168681,
+        "lead_to_archived_plan_minutes": {
+          "median": 4.5262166666666666,
+          "mean": 9.856877506265665,
+          "p25": 1.7013375,
+          "p75": 18.863216666666666
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 5.0,
+          "mean": 123.31282255639098,
+          "p25": 5.0,
+          "p75": 86.26750416666667
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 266,
+          "1": 266,
+          "5": 232,
+          "10": 125,
+          "15": 118
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 266,
+            "fp": 576,
+            "fn": 3157,
+            "precision": 0.3159144893111639,
+            "recall": 0.07770961145194274,
+            "f1": 0.12473622508792497
+          },
+          "1": {
+            "tp": 231,
+            "fp": 611,
+            "fn": 3192,
+            "precision": 0.27434679334916867,
+            "recall": 0.06748466257668712,
+            "f1": 0.10832356389214537
+          },
+          "5": {
+            "tp": 122,
+            "fp": 720,
+            "fn": 3301,
+            "precision": 0.14489311163895488,
+            "recall": 0.03564125036517674,
+            "f1": 0.05720984759671747
+          },
+          "10": {
+            "tp": 116,
+            "fp": 726,
+            "fn": 3307,
+            "precision": 0.1377672209026128,
+            "recall": 0.0338884019865615,
+            "f1": 0.05439624853458382
+          },
+          "15": {
+            "tp": 90,
+            "fp": 752,
+            "fn": 3333,
+            "precision": 0.10688836104513064,
+            "recall": 0.026292725679228746,
+            "f1": 0.04220398593200469
+          }
+        }
+      }
+    },
+    "logit_hard": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.31,
+        "first_alarms": 3875,
+        "correct_interval_first_alarms": 1990,
+        "wrong_interval_first_alarms": 904,
+        "clean_case_first_alarms": 981,
+        "delayed_cases_without_alarm": 529,
+        "clean_case_alarm_fraction": 0.2634971796937953,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.301641666666667,
+          "mean": 12.590961524288108,
+          "p25": 5.9424166666666665,
+          "p75": 13.761937499999998
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.496333333333332,
+          "mean": 48.1470464321608,
+          "p25": 11.833520833333333,
+          "p75": 23.833
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1990,
+          "1": 1990,
+          "5": 1970,
+          "10": 1718,
+          "15": 931
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1990,
+            "fp": 1885,
+            "fn": 1433,
+            "precision": 0.5135483870967742,
+            "recall": 0.5813613789073911,
+            "f1": 0.5453548917511647
+          },
+          "1": {
+            "tp": 1926,
+            "fp": 1949,
+            "fn": 1497,
+            "precision": 0.4970322580645161,
+            "recall": 0.5626643295354952,
+            "f1": 0.5278158399561523
+          },
+          "5": {
+            "tp": 1566,
+            "fp": 2309,
+            "fn": 1857,
+            "precision": 0.4041290322580645,
+            "recall": 0.4574934268185802,
+            "f1": 0.429158673609208
+          },
+          "10": {
+            "tp": 1064,
+            "fp": 2811,
+            "fn": 2359,
+            "precision": 0.2745806451612903,
+            "recall": 0.310838445807771,
+            "f1": 0.29158673609208
+          },
+          "15": {
+            "tp": 430,
+            "fp": 3445,
+            "fn": 2993,
+            "precision": 0.11096774193548387,
+            "recall": 0.12562080046742624,
+            "f1": 0.1178405042477391
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.38,
+        "first_alarms": 3715,
+        "correct_interval_first_alarms": 2031,
+        "wrong_interval_first_alarms": 791,
+        "clean_case_first_alarms": 893,
+        "delayed_cases_without_alarm": 601,
+        "clean_case_alarm_fraction": 0.23986032769272092,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.247800000000002,
+          "mean": 12.048142483177417,
+          "p25": 5.674483333333334,
+          "p75": 13.880091666666667
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.494,
+          "mean": 48.404959896602655,
+          "p25": 11.832891666666667,
+          "p75": 27.08265
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2031,
+          "1": 2031,
+          "5": 1989,
+          "10": 1726,
+          "15": 954
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2031,
+            "fp": 1684,
+            "fn": 1392,
+            "precision": 0.5467025572005384,
+            "recall": 0.5933391761612621,
+            "f1": 0.5690669655365649
+          },
+          "1": {
+            "tp": 1953,
+            "fp": 1762,
+            "fn": 1470,
+            "precision": 0.5257065948855989,
+            "recall": 0.5705521472392638,
+            "f1": 0.547212104230877
+          },
+          "5": {
+            "tp": 1574,
+            "fp": 2141,
+            "fn": 1849,
+            "precision": 0.4236877523553163,
+            "recall": 0.45983055799006717,
+            "f1": 0.4410198935275988
+          },
+          "10": {
+            "tp": 1071,
+            "fp": 2644,
+            "fn": 2352,
+            "precision": 0.2882907133243607,
+            "recall": 0.3128834355828221,
+            "f1": 0.30008405715886804
+          },
+          "15": {
+            "tp": 475,
+            "fp": 3240,
+            "fn": 2948,
+            "precision": 0.1278600269179004,
+            "recall": 0.13876716330704061,
+            "f1": 0.1330905015410479
+          }
+        }
+      }
+    },
+    "pca48_hard": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.27,
+        "first_alarms": 3822,
+        "correct_interval_first_alarms": 2019,
+        "wrong_interval_first_alarms": 841,
+        "clean_case_first_alarms": 962,
+        "delayed_cases_without_alarm": 563,
+        "clean_case_alarm_fraction": 0.25839376846629064,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.282366666666666,
+          "mean": 11.880102501238238,
+          "p25": 5.825966666666666,
+          "p75": 13.686391666666665
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.335466666666667,
+          "mean": 47.63515341753343,
+          "p25": 11.833241666666666,
+          "p75": 24.501608333333333
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2019,
+          "1": 2019,
+          "5": 2000,
+          "10": 1734,
+          "15": 946
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2019,
+            "fp": 1803,
+            "fn": 1404,
+            "precision": 0.5282574568288854,
+            "recall": 0.5898334794040315,
+            "f1": 0.5573498964803313
+          },
+          "1": {
+            "tp": 1956,
+            "fp": 1866,
+            "fn": 1467,
+            "precision": 0.5117739403453689,
+            "recall": 0.5714285714285714,
+            "f1": 0.5399585921325052
+          },
+          "5": {
+            "tp": 1579,
+            "fp": 2243,
+            "fn": 1844,
+            "precision": 0.413134484563056,
+            "recall": 0.46129126497224654,
+            "f1": 0.43588681849551414
+          },
+          "10": {
+            "tp": 1073,
+            "fp": 2749,
+            "fn": 2350,
+            "precision": 0.2807430664573522,
+            "recall": 0.3134677183756938,
+            "f1": 0.29620427881297445
+          },
+          "15": {
+            "tp": 438,
+            "fp": 3384,
+            "fn": 2985,
+            "precision": 0.11459968602825746,
+            "recall": 0.12795793163891322,
+            "f1": 0.12091097308488613
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.44,
+        "first_alarms": 3428,
+        "correct_interval_first_alarms": 2194,
+        "wrong_interval_first_alarms": 511,
+        "clean_case_first_alarms": 723,
+        "delayed_cases_without_alarm": 718,
+        "clean_case_alarm_fraction": 0.19419822723609992,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.264666666666667,
+          "mean": 11.584880423883318,
+          "p25": 5.3097,
+          "p75": 17.834300000000002
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.999016666666666,
+          "mean": 60.670512526587665,
+          "p25": 11.788608333333332,
+          "p75": 44.3014
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2194,
+          "1": 2194,
+          "5": 2126,
+          "10": 1811,
+          "15": 1082
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2194,
+            "fp": 1234,
+            "fn": 1229,
+            "precision": 0.6400233372228705,
+            "recall": 0.6409582237803096,
+            "f1": 0.6404904393519194
+          },
+          "1": {
+            "tp": 2104,
+            "fp": 1324,
+            "fn": 1319,
+            "precision": 0.6137689614935823,
+            "recall": 0.614665498101081,
+            "f1": 0.6142169026419501
+          },
+          "5": {
+            "tp": 1658,
+            "fp": 1770,
+            "fn": 1765,
+            "precision": 0.4836639439906651,
+            "recall": 0.4843704352906807,
+            "f1": 0.4840169318347686
+          },
+          "10": {
+            "tp": 1156,
+            "fp": 2272,
+            "fn": 2267,
+            "precision": 0.3372228704784131,
+            "recall": 0.3377154542798715,
+            "f1": 0.337468982630273
+          },
+          "15": {
+            "tp": 622,
+            "fp": 2806,
+            "fn": 2801,
+            "precision": 0.18144690781796965,
+            "recall": 0.18171194858311424,
+            "f1": 0.18157933148445482
+          }
+        }
+      }
+    },
+    "full_hard": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.28,
+        "first_alarms": 3769,
+        "correct_interval_first_alarms": 2009,
+        "wrong_interval_first_alarms": 833,
+        "clean_case_first_alarms": 927,
+        "delayed_cases_without_alarm": 581,
+        "clean_case_alarm_fraction": 0.24899274778404512,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.224250000000001,
+          "mean": 11.409941214534594,
+          "p25": 5.706983333333333,
+          "p75": 13.534133333333333
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.333583333333333,
+          "mean": 46.192874730379955,
+          "p25": 11.832966666666666,
+          "p75": 24.043233333333333
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2009,
+          "1": 2009,
+          "5": 1985,
+          "10": 1715,
+          "15": 931
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2009,
+            "fp": 1760,
+            "fn": 1414,
+            "precision": 0.5330326346511011,
+            "recall": 0.5869120654396728,
+            "f1": 0.5586763070077865
+          },
+          "1": {
+            "tp": 1945,
+            "fp": 1824,
+            "fn": 1478,
+            "precision": 0.5160520031838683,
+            "recall": 0.5682150160677768,
+            "f1": 0.5408787541713015
+          },
+          "5": {
+            "tp": 1560,
+            "fp": 2209,
+            "fn": 1863,
+            "precision": 0.41390289201379676,
+            "recall": 0.45574057843996496,
+            "f1": 0.43381535038932145
+          },
+          "10": {
+            "tp": 1057,
+            "fp": 2712,
+            "fn": 2366,
+            "precision": 0.2804457415760149,
+            "recall": 0.30879345603271985,
+            "f1": 0.2939377085650723
+          },
+          "15": {
+            "tp": 434,
+            "fp": 3335,
+            "fn": 2989,
+            "precision": 0.11514990713717166,
+            "recall": 0.12678936605316973,
+            "f1": 0.1206896551724138
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.47,
+        "first_alarms": 3363,
+        "correct_interval_first_alarms": 2203,
+        "wrong_interval_first_alarms": 467,
+        "clean_case_first_alarms": 693,
+        "delayed_cases_without_alarm": 753,
+        "clean_case_alarm_fraction": 0.1861402095084609,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.300216666666667,
+          "mean": 11.647307217430777,
+          "p25": 5.375408333333334,
+          "p75": 18.27081666666667
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 15.0001,
+          "mean": 61.745248017854436,
+          "p25": 11.830183333333332,
+          "p75": 47.51492499999999
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 2203,
+          "1": 2203,
+          "5": 2134,
+          "10": 1822,
+          "15": 1103
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 2203,
+            "fp": 1160,
+            "fn": 1220,
+            "precision": 0.6550698780850431,
+            "recall": 0.6435874963482325,
+            "f1": 0.6492779251399942
+          },
+          "1": {
+            "tp": 2107,
+            "fp": 1256,
+            "fn": 1316,
+            "precision": 0.6265239369610467,
+            "recall": 0.6155419222903885,
+            "f1": 0.6209843796050692
+          },
+          "5": {
+            "tp": 1668,
+            "fp": 1695,
+            "fn": 1755,
+            "precision": 0.495985727029438,
+            "recall": 0.48729184925503943,
+            "f1": 0.4916003536693192
+          },
+          "10": {
+            "tp": 1170,
+            "fp": 2193,
+            "fn": 2253,
+            "precision": 0.3479036574487065,
+            "recall": 0.3418054338299737,
+            "f1": 0.3448275862068966
+          },
+          "15": {
+            "tp": 645,
+            "fp": 2718,
+            "fn": 2778,
+            "precision": 0.19179304192685104,
+            "recall": 0.18843120070113936,
+            "f1": 0.1900972590627763
+          }
+        }
+      }
+    },
+    "standalone_transformer": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.23,
+        "first_alarms": 4085,
+        "correct_interval_first_alarms": 1921,
+        "wrong_interval_first_alarms": 1107,
+        "clean_case_first_alarms": 1057,
+        "delayed_cases_without_alarm": 395,
+        "clean_case_alarm_fraction": 0.2839108246038141,
+        "lead_to_archived_plan_minutes": {
+          "median": 10.309833333333334,
+          "mean": 14.58824322401527,
+          "p25": 6.2157333333333336,
+          "p75": 13.243566666666668
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 14.333583333333333,
+          "mean": 59.848415521429814,
+          "p25": 11.83595,
+          "p75": 21.33513333333333
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1921,
+          "1": 1921,
+          "5": 1913,
+          "10": 1693,
+          "15": 878
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1921,
+            "fp": 2164,
+            "fn": 1502,
+            "precision": 0.47025703794369644,
+            "recall": 0.5612036225533158,
+            "f1": 0.511720831113479
+          },
+          "1": {
+            "tp": 1860,
+            "fp": 2225,
+            "fn": 1563,
+            "precision": 0.45532435740514077,
+            "recall": 0.5433829973707275,
+            "f1": 0.4954714970697922
+          },
+          "5": {
+            "tp": 1538,
+            "fp": 2547,
+            "fn": 1885,
+            "precision": 0.37649938800489596,
+            "recall": 0.4493134677183757,
+            "f1": 0.4096963239211508
+          },
+          "10": {
+            "tp": 1031,
+            "fp": 3054,
+            "fn": 2392,
+            "precision": 0.25238678090575273,
+            "recall": 0.3011977797253871,
+            "f1": 0.2746403835908364
+          },
+          "15": {
+            "tp": 340,
+            "fp": 3745,
+            "fn": 3083,
+            "precision": 0.0832313341493268,
+            "recall": 0.09932807478819748,
+            "f1": 0.09057005860415557
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.41,
+        "first_alarms": 3466,
+        "correct_interval_first_alarms": 1861,
+        "wrong_interval_first_alarms": 767,
+        "clean_case_first_alarms": 838,
+        "delayed_cases_without_alarm": 795,
+        "clean_case_alarm_fraction": 0.22508729519204942,
+        "lead_to_archived_plan_minutes": {
+          "median": 9.672916666666667,
+          "mean": 11.398454549525344,
+          "p25": 4.955683333333334,
+          "p75": 12.275583333333334
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 13.570549999999999,
+          "mean": 57.3715022478954,
+          "p25": 11.665033333333334,
+          "p75": 19.835933333333333
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1861,
+          "1": 1861,
+          "5": 1822,
+          "10": 1538,
+          "15": 759
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1861,
+            "fp": 1605,
+            "fn": 1562,
+            "precision": 0.5369301788805539,
+            "recall": 0.5436751387671633,
+            "f1": 0.5402816083611555
+          },
+          "1": {
+            "tp": 1790,
+            "fp": 1676,
+            "fn": 1633,
+            "precision": 0.5164454702827467,
+            "recall": 0.5229330996202162,
+            "f1": 0.5196690375961678
+          },
+          "5": {
+            "tp": 1387,
+            "fp": 2079,
+            "fn": 2036,
+            "precision": 0.4001731102135026,
+            "recall": 0.4052001168565586,
+            "f1": 0.4026709246625054
+          },
+          "10": {
+            "tp": 883,
+            "fp": 2583,
+            "fn": 2540,
+            "precision": 0.2547605308713214,
+            "recall": 0.2579608530528776,
+            "f1": 0.2563507040209029
+          },
+          "15": {
+            "tp": 296,
+            "fp": 3170,
+            "fn": 3127,
+            "precision": 0.08540103866128101,
+            "recall": 0.08647385334501899,
+            "f1": 0.08593409783713166
+          }
+        }
+      }
+    },
+    "sequence_lstm": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.26,
+        "first_alarms": 3815,
+        "correct_interval_first_alarms": 1676,
+        "wrong_interval_first_alarms": 1118,
+        "clean_case_first_alarms": 1021,
+        "delayed_cases_without_alarm": 629,
+        "clean_case_alarm_fraction": 0.27424120333064733,
+        "lead_to_archived_plan_minutes": {
+          "median": 9.725358333333332,
+          "mean": 9.499004862768496,
+          "p25": 5.601025,
+          "p75": 11.991658333333334
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 13.576241666666666,
+          "mean": 25.442662549721557,
+          "p25": 11.832545833333333,
+          "p75": 17.499583333333334
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1676,
+          "1": 1676,
+          "5": 1668,
+          "10": 1453,
+          "15": 647
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1676,
+            "fp": 2139,
+            "fn": 1747,
+            "precision": 0.4393184796854522,
+            "recall": 0.4896289804265264,
+            "f1": 0.463111356728378
+          },
+          "1": {
+            "tp": 1616,
+            "fp": 2199,
+            "fn": 1807,
+            "precision": 0.4235910878112713,
+            "recall": 0.47210049664037396,
+            "f1": 0.4465321912130423
+          },
+          "5": {
+            "tp": 1301,
+            "fp": 2514,
+            "fn": 2122,
+            "precision": 0.34102228047182176,
+            "recall": 0.3800759567630733,
+            "f1": 0.3594915722575297
+          },
+          "10": {
+            "tp": 798,
+            "fp": 3017,
+            "fn": 2625,
+            "precision": 0.20917431192660552,
+            "recall": 0.2331288343558282,
+            "f1": 0.2205029013539652
+          },
+          "15": {
+            "tp": 117,
+            "fp": 3698,
+            "fn": 3306,
+            "precision": 0.030668414154652688,
+            "recall": 0.03418054338299737,
+            "f1": 0.03232937275490467
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.42,
+        "first_alarms": 3305,
+        "correct_interval_first_alarms": 1668,
+        "wrong_interval_first_alarms": 821,
+        "clean_case_first_alarms": 816,
+        "delayed_cases_without_alarm": 934,
+        "clean_case_alarm_fraction": 0.2191780821917808,
+        "lead_to_archived_plan_minutes": {
+          "median": 9.261566666666667,
+          "mean": 9.167373571143086,
+          "p25": 4.8656625,
+          "p75": 11.629116666666667
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 13.499633333333332,
+          "mean": 33.50224934052758,
+          "p25": 11.332899999999999,
+          "p75": 17.999950000000002
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1668,
+          "1": 1668,
+          "5": 1636,
+          "10": 1384,
+          "15": 617
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1668,
+            "fp": 1637,
+            "fn": 1755,
+            "precision": 0.5046898638426627,
+            "recall": 0.48729184925503943,
+            "f1": 0.4958382877526754
+          },
+          "1": {
+            "tp": 1594,
+            "fp": 1711,
+            "fn": 1829,
+            "precision": 0.48229954614220877,
+            "recall": 0.4656733859187847,
+            "f1": 0.47384066587395957
+          },
+          "5": {
+            "tp": 1234,
+            "fp": 2071,
+            "fn": 2189,
+            "precision": 0.3733736762481089,
+            "recall": 0.36050248320186973,
+            "f1": 0.36682520808561236
+          },
+          "10": {
+            "tp": 733,
+            "fp": 2572,
+            "fn": 2690,
+            "precision": 0.22178517397881997,
+            "recall": 0.21413964358749635,
+            "f1": 0.21789536266349585
+          },
+          "15": {
+            "tp": 151,
+            "fp": 3154,
+            "fn": 3272,
+            "precision": 0.04568835098335855,
+            "recall": 0.04411335086181712,
+            "f1": 0.04488703923900119
+          }
+        }
+      }
+    },
+    "snapshot_lstm": {
+      "primary_strict_first_alarm": {
+        "threshold": 0.36,
+        "first_alarms": 3730,
+        "correct_interval_first_alarms": 1237,
+        "wrong_interval_first_alarms": 1175,
+        "clean_case_first_alarms": 1318,
+        "delayed_cases_without_alarm": 1011,
+        "clean_case_alarm_fraction": 0.3540155788342734,
+        "lead_to_archived_plan_minutes": {
+          "median": 4.64445,
+          "mean": 7.900899622743195,
+          "p25": 2.6538166666666667,
+          "p75": 11.41585
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 9.501683333333334,
+          "mean": 29.897021112907574,
+          "p25": 5.0,
+          "p75": 17.337716666666665
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 1237,
+          "1": 1237,
+          "5": 1222,
+          "10": 614,
+          "15": 380
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 1237,
+            "fp": 2493,
+            "fn": 2186,
+            "precision": 0.33163538873994636,
+            "recall": 0.36137890739117734,
+            "f1": 0.3458688662099818
+          },
+          "1": {
+            "tp": 1126,
+            "fp": 2604,
+            "fn": 2297,
+            "precision": 0.3018766756032172,
+            "recall": 0.3289512123867952,
+            "f1": 0.31483293722913464
+          },
+          "5": {
+            "tp": 558,
+            "fp": 3172,
+            "fn": 2865,
+            "precision": 0.14959785522788205,
+            "recall": 0.16301489921121823,
+            "f1": 0.15601845379561025
+          },
+          "10": {
+            "tp": 399,
+            "fp": 3331,
+            "fn": 3024,
+            "precision": 0.10697050938337802,
+            "recall": 0.1165644171779141,
+            "f1": 0.11156158255277505
+          },
+          "15": {
+            "tp": 170,
+            "fp": 3560,
+            "fn": 3253,
+            "precision": 0.045576407506702415,
+            "recall": 0.04966403739409874,
+            "f1": 0.047532503844540754
+          }
+        }
+      },
+      "secondary_D5_strict_first_alarm": {
+        "threshold": 0.67,
+        "first_alarms": 1369,
+        "correct_interval_first_alarms": 673,
+        "wrong_interval_first_alarms": 106,
+        "clean_case_first_alarms": 590,
+        "delayed_cases_without_alarm": 2644,
+        "clean_case_alarm_fraction": 0.15847434864356702,
+        "lead_to_archived_plan_minutes": {
+          "median": 19.159083333333335,
+          "mean": 17.172553318474492,
+          "p25": 12.915766666666666,
+          "p75": 22.29638333333333
+        },
+        "lead_to_observed_completion_minutes": {
+          "median": 104.93408333333333,
+          "mean": 123.81497894997524,
+          "p25": 41.23031666666667,
+          "p75": 178.56018333333336
+        },
+        "count_at_least_h_minutes_before_completion": {
+          "0": 673,
+          "1": 673,
+          "5": 665,
+          "10": 577,
+          "15": 568
+        },
+        "strict_first_alert_by_deadline_horizon": {
+          "0": {
+            "tp": 673,
+            "fp": 696,
+            "fn": 2750,
+            "precision": 0.49159970781592405,
+            "recall": 0.19661115980134386,
+            "f1": 0.2808848080133556
+          },
+          "1": {
+            "tp": 651,
+            "fp": 718,
+            "fn": 2772,
+            "precision": 0.47552958363769177,
+            "recall": 0.1901840490797546,
+            "f1": 0.2717028380634391
+          },
+          "5": {
+            "tp": 577,
+            "fp": 792,
+            "fn": 2846,
+            "precision": 0.4214755295836377,
+            "recall": 0.16856558574349986,
+            "f1": 0.24081803005008348
+          },
+          "10": {
+            "tp": 542,
+            "fp": 827,
+            "fn": 2881,
+            "precision": 0.39590942293645,
+            "recall": 0.15834063686824423,
+            "f1": 0.2262103505843072
+          },
+          "15": {
+            "tp": 466,
+            "fp": 903,
+            "fn": 2957,
+            "precision": 0.3403944485025566,
+            "recall": 0.13613789073911772,
+            "f1": 0.19449081803005008
+          }
+        }
+      }
+    }
+  },
+  "schema": "historical_alarm_aggregates_v1",
+  "scope": "Archived previously exposed historical TEST; correct first alarms are predeadline and correctly localized at D0; lead summaries conditional on these alarms. D5 refers to the threshold-selection objective, not minimum lead in this table.",
+  "source_report_sha256": "3712f3556fe89986fae7c81a908390c0d29fa160e7e2d88409e0077bc9a2d671"
+}

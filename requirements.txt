@@ -1,0 +1,13 @@
+# Historical direct dependencies; Python 3.11 recommended.
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.0.2
+catboost==1.2.8
+pyarrow==16.1.0
+joblib==1.5.1
+matplotlib==3.10.3
+torch==2.7.0
+# Historical GPU execution used torch==2.7.0+cu128.
+# For that configuration, install the matching CUDA 12.8 wheel separately.
+# CPU/GPU, library build and batch order may affect numerical outputs.
