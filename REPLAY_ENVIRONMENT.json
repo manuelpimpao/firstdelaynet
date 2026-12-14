@@ -1,0 +1,14 @@
+{
+  "packages": {
+    "catboost": "1.2.8",
+    "matplotlib": "3.10.3",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "16.1.0",
+    "scikit-learn": "1.6.1",
+    "torch": "2.7.0+cu128",
+    "xgboost": "3.0.2"
+  },
+  "python": "3.11.16",
+  "venv": false
+}

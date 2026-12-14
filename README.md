@@ -1,43 +1,108 @@
-# FirstDelayNet: first-delay prediction in transport chains
+# FirstDelayNet — revised source-only snapshot
 
-Companion reproduction materials for *Predicting the First Domino: Early Delay Detection in Transport Chains Using a Teacher–Student Framework*. The study combines observed operational features with Transformer representations in a boosted-tree student and compares nine frozen neural and tree-based models. The reported historical evaluation is retrospective and uses a previously examined cohort, not an independent holdout or a deployment trial.
+This snapshot contains source code and documentation only. Event-level data, predictions, fitted model weights, fitted transformations, and archived aggregate evidence are not included. The canonical assessment was reconstructed after historical outcome inspection; it is not an independent holdout. The private pseudonymized datasets retain material cross-release linkage risk. Neither this archive nor its data companions confer permission to distribute them.
 
-## Repository structure
+## Choose the correct reproduction route
 
-| Path | Contents |
-|---|---|
-| `code/` | Portable reproduction modules, fitting recipes, archived aggregate evidence and table/figure generators |
-| `data/` | Matching processed Parquet inputs (ten files) |
-| `models/` | Matching frozen inference bundle (26 files, including two duplicate processed inputs for compatibility) |
-| `docs/` | Data/feature dictionaries and detailed reproduction scope |
-| `requirements.txt` | Historical direct dependency versions, identical to `code/requirements.txt` |
+| Route | Required separate inputs | Verified scope |
+|---|---|---|
+| Frozen numerical reproduction | Matching frozen assessment package with observed context, queries, evaluation targets and fitted assets | Integrated private replay passed for all 26 configurations and 70,444 queries; fixed metrics, economics, attribution, manuscript-output checks and earlier numerical runtime checks. No independent external replay or clean installation established. |
+| Fresh-fit preparation | Jointly pseudonymized processed TRAIN/TEST event projections, approved TRAIN target-event projection, TEST anchors and separate TEST target tables | Original-versus-pseudonymized preprocessing parity and persisted Parquet round-trip passed. Selected graph teacher/student fitting APIs supplied; full fresh fitting and all comparator orchestration not established. |
+| Historical display reproduction | Separate authorized archived aggregate evidence, not supplied in this source-only candidate | Nine historical tables and teacher-epoch figure regenerated; retained original descriptive boxplot is not reconstructed. |
 
-A code-only archive does not contain the data or model assets. Obtain the matching files before attempting model replay. If using a Git LFS checkout, ensure the actual files, not pointer text, are present. Only use trusted model assets; serialized Python objects can execute code when loaded.
+Do not mix the namespaces of the two event-level bundles. The fresh-fit bundle has no matching frozen weights; one context vocabulary group has different token-index ordering despite identical membership after mapping. Do not join earlier release data to either bundle. Do not substitute newly fitted models for archived models in a numerical reproduction claim.
 
-## 1. Reproduce the reported aggregate tables
+## Setup
 
-From the repository root, using Python 3.11 or a compatible version and a new output directory outside the repository:
+Extract this source archive into a new directory. Without separately authorized inputs, only synthetic tests and code inspection are available. The key package versions used in the successful relocated frozen replay are recorded in `REPLAY_ENVIRONMENT.json`. Install compatible dependencies in a dedicated environment. The recorded versions are not a complete lockfile or proof of a fresh installation. The older `reference_training/requirements.txt` applies to the legacy reference interface, not the full current environment. All output directories must be new and outside source and input directories. The `--authorize-private-use` flag acknowledges private use only; it is not release authorization.
 
-```sh
-python -B code/verify_aggregates.py --out-dir ../aggregate_results
-```
+## Route 1: frozen replay
 
-This standard-library-only check regenerates 29 archived tables and exercises seven corruption-rejection controls. The development DL/AC, calibration, paired case bootstrap, seed sensitivity, subsystem and runtime tables and historical first-alarm summaries cover nine models. SHAP is specific to the proposed soft student. Tolerance and cohort context retain their original scope. The supplementary tables reproduce archived aggregate evidence; they do not rerun every underlying experiment. No model or event data access is needed for this command.
-
-## 2. Verify the complete repository
+From the extracted source directory, with separately authorized matching frozen data/assets:
 
 ```sh
-python -B code/evaluate.py --submission-root . --verify-only
+python -B code/workflow.py verify-assessment --release-dir /path/to/frozen_bundle --out /path/to/new_verification.json --authorize-private-use
+python -B code/workflow.py replay --release-dir /path/to/frozen_bundle --out /path/to/new_results --device auto --authorize-private-use
 ```
 
-The inventory check hashes the code, documentation, processed data and model files against the reviewed fingerprints (65 expected entries, including the evaluator itself). It does not parse event rows, load models or execute inference. The evaluator's own self-digest is not an independent authentication check; verify the distributed evaluator against its separately supplied package fingerprint. Non-allowlisted entries are counted, not approved for distribution. A hash mismatch must be investigated, not bypassed.
+The second command reconstructs observed assessment features and pointers, requires exact agreement with the supplied reference inputs, scores all frozen models, evaluates fixed policies and generates economics, attribution, manuscript tables and three result figures. Separate evaluation targets are read for retrospective evaluation only. Optional `--include-runtime` benchmarks the prepared-input path on the executing hardware; numerical outputs, not wall-clock equality, are the relevant reproducibility gate. Do not interpret historical runtimes as an end-to-end live SLA. For existing scores, use `code/manuscript_outputs.py --help` to generate outputs without new model forwards. Economic scenarios are hypothetical, attribution is predictive not causal, and DL/AC subsets are retrospective diagnostics.
 
-## 3. Frozen retrospective reproduction
+The replay command first verifies regenerated assessment inputs against the matching persisted observed tables, then invokes the unchanged frozen scorer on those persisted tables. Inference and attribution subprocesses leave OMP/MKL/OpenBLAS thread environment variables unset (the original scorer retains its explicit PyTorch thread setting); fixed evaluation runs with four-thread environment settings. This restores the previously verified execution contract, not a new model or different score tolerance.
 
-Install the dependencies in a dedicated trusted environment (`python -m pip install -r requirements.txt`). The historical GPU environment used PyTorch 2.7.0+cu128; install the matching CUDA 12.8 wheel separately when reproducing that environment. Direct dependency pins do not constitute a complete transitive lockfile.
+## Route 2: jointly pseudonymized fresh-fit preparation
 
-The full optional replay and statistical adapter is documented in [End-to-end reproduction](docs/END_TO_END.md). The historical core metrics of all nine models matched the archived reference within 1e-6 in the validated environment, with exact confusion and first-alarm counts. Small batch/order-dependent probability differences and differences in newly drawn case-bootstrap intervals are documented. Exact fresh-fitting equivalence is not established. Preserve the frozen assets for the reported results. See [code instructions](code/README.md) for processed-input reconstruction and optional fresh-fitting recipes.
+The separate private processed-input bundle (not supplied here) contains exactly these six Parquet projections (plus private manifest and marker):
 
-## Data, features and limits
+| File | Rows | Purpose |
+|---|---:|---|
+| train_context.parquet | 874844 | Complete observed TRAIN context |
+| train_target_events.parquet | 396468 | Approved-role TRAIN supervision inputs only |
+| test_context.parquet | 285577 | Complete observed assessment context |
+| test_target_events.parquet | 285577 | Offline retrospective clock/label reconstruction only |
+| test_anchors.parquet | 70444 | Strict canonical observed query anchors |
+| test_evaluation_targets.parquet | 70444 | Separate retrospective evaluation targets |
 
-See the [data dictionary](docs/DATA_DICTIONARY.md), [feature dictionary](docs/FEATURE_DICTIONARY.md) and [reproduction scope](docs/REPRODUCTION_SCOPE.md). The supported starting point is the processed event log, prefix table, fixed queries and role manifests. Raw industrial extraction, source-clock construction and secret linkage/order information are not distributed. Archived plan and event times do not establish historical plan versions or live receipt-time availability. The task is conditional on an archived subsequent transport completion; unknown outcomes are not treated as verified negatives. Pseudonymization preserves structural and timing information and cannot guarantee unlinkability. The inventory is not a confidentiality certification or release authorization. No additional permission or license is inferred from these materials.
+```sh
+python -B code/workflow.py prepare-development --context /path/to/refit_bundle/train_context.parquet --target-events /path/to/refit_bundle/train_target_events.parquet --out /path/to/new_development --authorize-private-use
+python -B code/workflow.py prepare-assessment --context /path/to/refit_bundle/test_context.parquet --anchors /path/to/refit_bundle/test_anchors.parquet --out /path/to/new_assessment --authorize-private-use
+```
+
+Development preparation reconstructs time-only roles, the inner teacher split, parent-order purge, recorded clocks, separate supervision, OBS19, complete teacher/student event histories, local query pointers, P0–P5 assignments and fit-only own/context transforms. TEST preparation reconstructs 23 teacher-event channels, all pointers and 19 numerical query channels from the complete observed context and supplied anchors. Clock/label generation from the separately supplied retrospective target-event projection was verified privately; these target fields must never enter prediction features. No protected TRAIN targets or VAL data are supplied. Do not use TEST outcomes for fitting, calibration or policy selection. No receipt-time or historical plan-version reconstruction is established.
+
+Fresh fitting is an explicit, development-only API, not the frozen replay command. In an environment with the `code/` directory on the Python import path:
+
+```python
+import pandas as pd
+import torch
+import workflow as w
+import fd_history as hist
+import fd_preprocess as obs
+
+# Supply a matching authorized processed TRAIN bundle only.
+train = pd.read_parquet('/path/to/refit_bundle/train_context.parquet', columns=hist.SOURCE)
+_, sets, _ = w.approved_development_roles(train)
+ids = sorted(set.union(*sets.values()))
+target = pd.read_parquet('/path/to/refit_bundle/train_target_events.parquet', columns=obs.EVENT_COLS, filters=[('case_seg','in',ids)])
+prepared = w.prepare_development(train, target)
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+# Optional explicit fresh fit; not previously validated to completion:
+# model, state, config, base, vocab, history = w.fit_graph_teacher(prepared, device)
+# student = w.fit_graph_student(prepared, model, base, vocab, device)
+```
+
+This path returns fresh in-memory models and does not replace frozen assets. Exact historical RNG/minibatch execution, training serialization, all conventional baseline and HOEG fresh-fit compatibility, and new-fit numerical parity are not established. A new fit is not a new independent assessment. The recovered raw CSV cleaning and splitting source `fd_event_preprocess.py` is retained; the processed-input bundles do not include the raw extraction or database export. Original CSV and VAL reference hashes were not independently historically authenticated; reconstructed values were checked against retained event tables.
+
+## Route 3: historical evidence (inputs not included)
+
+```sh
+python -B reference_analysis/historical_outputs.py --evidence-dir historical_evidence --out-dir /path/to/new_historical_outputs
+```
+
+Nine historical tables and the case-centric teacher epoch figure were generated privately from retained aggregate inputs. The historical_evidence directory and its aggregate JSON files are deliberately excluded from this candidate; the command above is conditional on access to those inputs. The earlier descriptive boxplot and authored illustrations remain in the separate manuscript source. This does not recreate raw descriptive case distributions, historical seed experiments or timing measurements. See `OUTPUT_COVERAGE.md` for the table/figure mapping. `reference_training/` preserves eight prior case-centric modules, with their original separate input contracts; `reference_analysis/` retains the corresponding generators. Do not use previous-cohort results as canonical assessment results.
+
+## Route 4: subsystem evaluation (separate inputs required)
+
+The fixed-policy subgroup analysis uses the same numerical implementation as the private canonical analysis. It compares three frozen models, retains ambiguous groups as UNASSIGNED, and separates initial-anchor grouping from outcome-selected eventual-target recall. No threshold optimization or training. The supplied frozen observed-context schema does not contain `subsystemtype`; a matching, separately permitted event projection is required. Neither the old descriptive release nor the fresh-fit namespace can substitute for this projection.
+
+Input schemas (all keys and times must share the same namespace):
+
+- targets: `case_seg`, `k_idx`, `tau_ts`, `t0`, `t_next`, `next_archived_plan`, `next_static_delay` (strict predeadline rows only);
+- scores: the three query keys and `prob_graph_full_soft`, `prob_case_soft_control`, `prob_primary_soft_full`;
+- subsystem-events: `case_seg`, `case:concept:name`, `category`, `time:timestamp`, `subsystemtype` (literal SLS/FTS/ZLS or missing/other); must include the recorded events at initial and eventual-target anchors. Do not infer labels from station codes or future targets.
+
+```sh
+python -B code/subsystem_analysis.py analyze --targets /path/to/evaluation_targets.parquet --scores /path/to/scores.parquet --subsystem-events /path/to/matching_subsystem_events.parquet --out /path/to/new_subgroup_summary.json --authorize-private-use
+python -B code/subsystem_analysis.py tables --summary /path/to/new_subgroup_summary.json --out-dir /path/to/new_subgroup_tables --authorize-private-use
+```
+
+The portable command has been tested with synthetic inputs in memory; actual record-level results were computed by the original authenticated private analysis. The tables command reproduces the manuscript's two subgroup tables and paired contrasts from the archived summary. `--archived-reference` optionally checks pooled results against the original archived evaluator report (not distributed here). The subgroup summary and original report are not supplied in this candidate. Without an authorized event projection, record-level subgroup replay cannot be performed by an external reader. These are retrospective diagnostics, not independent validation or a live deployment guarantee.
+
+## Tests available without private inputs
+
+```sh
+python -B code/subsystem_analysis.py self-test
+python -B tests/test_manuscript_outputs_synthetic.py
+python -B tests/test_workflow_synthetic.py
+```
+
+The recorded environment is the previously used private environment, not a fully locked or freshly installed environment. The source manifest lists the candidate files and their checksums; it does not attest to permission to release. Use separate data/output directories outside the source tree. No event-level tables, aggregate evidence, learned assets or historical audit hashes are included. No new license is assigned by this snapshot. Existing applicable ownership and licensing restrictions remain in effect. This snapshot does not grant access to restricted inputs. Source alone cannot reproduce the numerical results; no reviewer data-access arrangement is established. Earlier RARE aggregation prevents recovering original case boundaries from the prior descriptive release. The private evidence and corresponding release restrictions remain unchanged.

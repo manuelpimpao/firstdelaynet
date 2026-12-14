@@ -1,172 +1,207 @@
 #!/usr/bin/env python3
-"""Verify frozen historical replay -> outcome join -> statistical evaluation.
-Run outside the submission root with trusted fingerprint-pinned assets only.
-No training, recalibration, threshold selection or original case order required.
-The evaluation is retrospective, not a new independent holdout. Outputs are aggregates only.
+"""Evaluate frozen predictions on prepared retrospective TEST targets.
+No model training or threshold selection; no claim of independent validation.
+All economic quantities are hypothetical scenario estimates, not measured savings.
 """
-from __future__ import annotations
-import argparse, hashlib, json, stat, sys
+import argparse,json
 from pathlib import Path
-sys.dont_write_bytecode=True
-MANIFEST_PIN='25ec21b89276c27d9494fc31cb615550722fa408ddb637212b0c968c85778ae9'
-DOC_PINS={'README.md': '890dd8f6c04a4437ea9b3c522e1836a29d7e0e324130b9a6db5c808523fef58e', 'requirements.txt': 'b9fbae8969fb212c2070a2bb1f3aa5bee4047fed5654e32ca7513c1a09978a26', 'docs/DATA_DICTIONARY.md': '6afd5d63854af5eac3230c83ebd703718fc53993235fd87ca8a729e0f2ac5c1c', 'docs/FEATURE_DICTIONARY.md': '2bb1fd9dd2923b22992eca5c7ca9b73f53db7fcbea0c2c039e6629601a94a419', 'docs/REPRODUCTION_SCOPE.md': '1fd8cc71a1507efe68bf54df9baa2aba0b4fdb06130b291a6492e25fa1a5dbfa', 'docs/END_TO_END.md': 'a18a1f113bb0e10871b44e00d86310b3f92887bb482dc6cbe59cbe5384a9dd20'}
-METRIC_TOL=1e-6 # existing V4.473 frozen metric tolerance, not probability tolerance
+import numpy as np
+import pandas as pd
+KEYS=['case_seg','k_idx','tau_ts']
+HORIZONS=(0,1,5,10,15)
+MINUTE=60_000_000_000
+STEP=300_000_000_000
+G='graph_full_soft'; HOEG='hoeg__teacher_only'; REF='multiview_soft_reference'
+SCENARIOS={'S1_low_assumed_benefit':(.01,.25,False),'S2_intermediate_assumed_benefit':(.05,.5,False),'S3_high_assumed_benefit':(.1,.75,False),'S4_intermediate_graded_lead':(.05,.5,True)}
+NAMES=['primary_soft_full', 'observed_only_hard', 'catboost_observed19_hard', 'logit_hard', 'pca48_hard', 'full_hard', 'standalone_transformer', 'sequence_lstm', 'snapshot_lstm', 'case_soft_control', 'subsystem_soft_control', 'multiview_soft_reference', 'observed_plus_context_stats', 'case_soft_plus_context_stats', 'graph_full_soft', 'case__logit_hard', 'case__pca48_hard', 'case__full_hard', 'multiview__logit_hard', 'multiview__pca48_hard', 'multiview__full_hard', 'case__teacher_only', 'subsystem__teacher_only', 'multiview__teacher_only', 'graph__teacher_only', 'hoeg__teacher_only']
 
-def need(x,msg):
-    if not bool(x): raise ValueError(msg)
+class GateError(RuntimeError):
+    pass
 
-def digest(p):
-    h=hashlib.sha256()
-    with p.open('rb') as f:
-        for b in iter(lambda:f.read(1<<20),b''): h.update(b)
-    return h.hexdigest()
+def require(condition, label):
+    if not bool(condition):
+        raise GateError(label)
 
-def unsafe(p):
-    s=p.lstat()
-    return p.is_symlink() or bool(getattr(s,'st_file_attributes',0)&getattr(stat,'FILE_ATTRIBUTE_REPARSE_POINT',1024))
+def utc(s):
+    return pd.to_datetime(s, utc=True, format='mixed', errors='raise').astype('datetime64[ns, UTC]')
 
-def safe_dir(p):
-    need(p.is_dir() and not unsafe(p),'UNSAFE_OR_MISSING_DIRECTORY')
+def normalize_keys(df):
+    x = df.copy()
+    require(x[KEYS].notna().all().all(), 'missing_query_key')
+    x['case_seg'] = x.case_seg.astype(str)
+    k = pd.to_numeric(x.k_idx, errors='raise')
+    require((k >= 0).all() and (k % 1 == 0).all(), 'invalid_transport_index')
+    x['k_idx'] = k.astype('int64')
+    x['tau_ts'] = utc(x.tau_ts)
+    require(x.tau_ts.notna().all() and not x.duplicated(KEYS).any(), 'duplicate_or_missing_normalized_query_key')
+    return x
 
-def checkfile(p,pin,label):
-    need(p.is_file() and not unsafe(p),'MISSING_OR_UNSAFE_PINNED_FILE: '+label)
-    need(digest(p)==pin,'MISMATCHED_PINNED_FILE: '+label)
+def align(left, right):
+    right=normalize_keys(right)
+    require(len(left)==len(right), 'aligned_key_count_mismatch')
+    x=left[KEYS].merge(right,on=KEYS,how='left',sort=False,validate='one_to_one',indicator=True)
+    require(x._merge.eq('both').all() and x[KEYS].equals(left[KEYS]), 'aligned_key_universe_mismatch')
+    return x.drop(columns='_merge')
 
-def inventories(root):
-    safe_dir(root)
-    for k in ('code','models','data','docs'): safe_dir(root/k)
-    mp=root/'code'/'candidate_manifest.json'; checkfile(mp,MANIFEST_PIN,'code/candidate_manifest.json')
-    m=json.loads(mp.read_text(encoding='utf8'))
-    groups={'code':dict(m['code_files']),'models':m['bundle_files'],'data':m['processed_data_files']}
-    groups['code']['candidate_manifest.json']=MANIFEST_PIN
-    need([len(groups[k]) for k in ('code','models','data')]==[22,26,10],'UNEXPECTED_MANIFEST_COUNTS')
-    # The external audit pins this installed script; this self-digest detects only changes during execution.
-    groups['code']['evaluate.py']=digest(Path(__file__))
-    for k,v in groups.items():
-        for n,h in v.items():
-            need(Path(n).name==n and '/' not in n and '\\' not in n and ':' not in n and n not in ('.','..'),'INVALID_ASSET_NAME')
-            checkfile(root/k/n,h,k+'/'+n)
-    for n,h in DOC_PINS.items(): checkfile(root/n,h,n)
-    for n in ('historical_test_events.parquet','historical_test_queries.parquet'):
-        need(groups['models'][n]==groups['data'][n],'DUPLICATE_DATA_PINS_DIFFER')
-    allow={k:set(v) for k,v in groups.items()}
-    allow['root']={'code','models','data','docs','README.md','requirements.txt'}
-    allow['docs']={Path(n).name for n in DOC_PINS if n.startswith('docs/')}
-    counts={}
-    for k,names in allow.items():
-        d=root if k=='root' else root/k
-        extra=[x for x in d.iterdir() if x.name not in names];counts[k]=len(extra)
-    return groups,counts
+def ratios(tp,fp,fn):
+    return {'precision':float(tp/(tp+fp)) if tp+fp else 0.,
+            'recall':float(tp/(tp+fn)) if tp+fn else 0.,
+            'f1':float(2*tp/(2*tp+fp+fn)) if 2*tp+fp+fn else 0.}
 
-def connect(keys,y,scores,queries,events,stats,replay):
-    import pandas as pd
-    import numpy as np
-    need(list(keys.columns)==stats.KEYS and not keys.duplicated().any(),'DUPLICATE_OR_INVALID_REPLAY_KEY')
-    need(set(scores)==set(stats.ORDER) and len(y)==len(keys),'SCORE_AXIS_MISMATCH')
-    u=replay.distinct_queries(replay.normalize_tau(queries))
-    # Merge the endpoint independently from the query export, then cross-check
-    # both endpoint and target against the transport event log in align_scores.
-    z=keys.merge(u[stats.KEYS+['t_next','y_next_delay']],on=stats.KEYS,how='left',sort=False,validate='one_to_one',indicator=True)
-    need(len(z)==len(keys) and z[stats.KEYS].equals(keys) and z['_merge'].eq('both').all(),'ENDPOINT_KEY_ALIGNMENT_FAILED')
-    need(np.array_equal(z.y_next_delay.to_numpy(),np.asarray(y)),'REPLAY_QUERY_LABEL_MISMATCH')
-    z['next_static_delay']=y
-    for arm,p in scores.items():
-        need(np.asarray(p).shape==(len(z),),'SCORE_SHAPE_MISMATCH')
-        z['prob_'+arm]=p
-    return stats.align_scores(z,events)
+def rank_metrics(y,p,w):
+    """Tie-aware AP and weighted pairwise ROC AUC, independent of sklearn."""
+    ix=np.argsort(p,kind='stable')[::-1]
+    p=p[ix]; y=y[ix]; w=w[ix]
+    start=np.r_[0,np.flatnonzero(p[1:]!=p[:-1])+1]
+    pos=np.add.reduceat(w*y,start); neg=np.add.reduceat(w*(1-y),start)
+    P=float(pos.sum()); N=float(neg.sum())
+    require(P>0 and N>0,'both_classes_required')
+    cp=pos.cumsum(); cn=neg.cumsum()
+    ap=np.sum((pos/P)*cp/(cp+cn))
+    auc=np.sum(pos*(N-cn+.5*neg))/(P*N)
+    return float(ap),float(auc)
 
-def evaluate_comparison(report,ref,stats,tables):
-    import numpy as np
-    need(report['cohort']==ref['cohort'],'COHORT_MISMATCH')
-    # Keep the original strict 1e-10 comparison; native-order bootstrap and
-    # numerical differences are reported, never silently relabelled exact.
-    comparison=stats.compare(report,ref)
-    per={}
-    for arm in tables.ORDER:
-        a,b=report['models'][arm],ref['models'][arm]
-        errors=[abs(a['primary'][k]-b['primary'][k]) for k in tables.METRICS]
-        errors += [abs(a['case_equal'][k]-b['case_equal'][k]) for k in ('precision','recall','F1')]
-        errors += [abs(a[k][j]-b[k][j]) for k in ('DL','AC') for j in ('precision','recall','f1')]
-        errors += [abs(a['calibration']['ECE_equal_width_10']-b['calibration']['ECE_equal_width_10'])]
-        discrete=(a['primary']['confusion']==b['primary']['confusion'] and all(a[k][j]==b[k][j] for k in ('DL','AC') for j in ('tp','fp','fn','tn')))
-        for mode in ('primary','D5'):
-            for h in tables.HORIZONS:
-                x,z=a['horizons'][mode][h],b['horizons'][mode][h]
-                discrete=discrete and all(x[k]==z[k] for k in ('tp','fp','fn'))
-                errors.extend(abs(x[k]-z[k]) for k in ('precision','recall','f1'))
-        per[arm]={'max_abs_metric_difference':float(max(errors)),'core_metrics_within_existing_1e_6':bool(max(errors)<=METRIC_TOL),'primary_and_first_alarm_and_DL_AC_counts_exact':bool(discrete),'fixed_thresholds_exact':a['thresholds']==b['thresholds']}
-    return comparison,per
+def metric(y,p,threshold,w=None):
+    require(np.isfinite(p).all() and ((0<=p)&(p<=1)).all(),'invalid_archived_probability')
+    weighted=w is not None
+    if w is None:w=np.ones(len(y),dtype=float)
+    yes=p>=threshold
+    tp=w[(y==1)&yes].sum(); fp=w[(y==0)&yes].sum()
+    fn=w[(y==1)&~yes].sum(); tn=w[(y==0)&~yes].sum()
+    ap,auc=rank_metrics(y,p,w); rr=ratios(tp,fp,fn)
+    conf={k:float(v) if weighted else int(v) for k,v in zip(('tp','fp','fn','tn'),(tp,fp,fn,tn))}
+    result={'average_precision':ap,'AUROC':auc,'Brier':float(np.average((p-y)**2,weights=w)),
+            'weighted_confusion' if weighted else 'confusion':conf,
+            'precision':rr['precision'],'recall':rr['recall'],'F1':rr['f1']}
+    if not weighted:result['alert_query_fraction']=float(yes.mean())
+    return result
 
-def load_modules(code):
-    sys.path.insert(0,str(code.resolve()))
-    import replay, retrospective_statistics as stats, retrospective_tables as tables
-    for m in (replay,stats,tables): need(Path(m.__file__).resolve().parent==code.resolve(),'UNEXPECTED_MODULE_ORIGIN')
-    return replay,stats,tables
+def calibration(y,p):
+    # Match the documented left-inclusive equal-width bins; last includes 1.
+    ix=np.minimum(np.floor(p*10).astype(int),9)
+    ece=0.; bins=[]
+    for j in range(10):
+        take=ix==j; n=int(take.sum())
+        a=float(p[take].mean()) if n else None; b=float(y[take].mean()) if n else None
+        if n: ece+=n/len(y)*abs(a-b)
+        bins.append({'count':n,'mean_probability':a,'observed_positive_rate':b})
+    return ece,bins
 
-def selftest(code):
-    replay,stats,tables=load_modules(code)
-    import pandas as pd
-    import numpy as np
-    # Two small first-delay histories, no private data.
-    t=pd.Timestamp('2020-01-01',tz='UTC'); events=[];queries=[]
-    for i in range(2):
-        c=f'c{i}';t0=t+pd.Timedelta(hours=i);end=t0+pd.Timedelta(minutes=20)
-        for j,ts in enumerate((t0,end)):
-            events.append({'case_seg':c,'time:timestamp':ts,'category':'transport','is_delayed':i*j,'is_delayed_dyn':i*j,'planned:timestamp':ts-pd.Timedelta(minutes=2)})
-        queries.append({'case_seg':c,'k_idx':0,'tau_ts':t0+pd.Timedelta(minutes=5),'t0':t0,'t_next':end,'y_next_delay':i,'has_post':1,'events_since_t0':1,'station':'s','time_since_t0_s':300})
-    q=pd.DataFrame(queries);e=pd.DataFrame(events);q=replay.normalize_tau(q)
-    keys=q[stats.KEYS].copy();y=np.array([0,1]);p={a:np.array([.1,.9]) for a in stats.ORDER}
-    f=connect(keys,y,p,q,e,stats,replay);need(len(f)==2,'SYNTHETIC_JOIN')
-    for kind in ('wrong_label','wrong_endpoint','duplicate_keys'):
-        bad=q.copy(); kk=keys.copy()
-        if kind=='wrong_label':bad.loc[0,'y_next_delay']=1
-        elif kind=='wrong_endpoint':bad.loc[0,'t_next']+=pd.Timedelta(seconds=1)
-        else:kk=pd.concat([kk,kk.iloc[:1]],ignore_index=True)
-        try:connect(kk,y,p,bad,e,stats,replay)
-        except (ValueError,replay.Blocked):pass
-        else:raise AssertionError('FAILED_TO_REJECT_'+kind)
-    # Exercise metric comparison on the reviewed aggregate file, no models.
-    ref=json.loads((code/'retrospective_aggregates.json').read_text(encoding='utf8'));tables.tables(ref)
-    comp,per=evaluate_comparison(ref,ref,stats,tables)
-    need(all(v['mismatches']==0 for v in comp.values()) and all(v['core_metrics_within_existing_1e_6'] and v['primary_and_first_alarm_and_DL_AC_counts_exact'] for v in per.values()),'COMPARATOR_SELFTEST')
-    stats.self_test()
-    print('SYNTHETIC_ADAPTER_AND_COMPARATOR_PASS')
+def alarm(y,p,threshold,case_index,chron_order,case_pos,lead_ns,completion_ns):
+    # Sort eligible rows by actual query chronology, then take only first alert.
+    selected=chron_order[p[chron_order]>=threshold]
+    _,first_ix=np.unique(case_index[selected],return_index=True)
+    first=selected[first_ix]
+    cases=case_index[first]; n=len(case_pos); positive=int(case_pos.sum())
+    alerted=np.zeros(n,dtype=np.int8); alerted[cases]=1
+    correct=first[y[first]==1]; hit_cases=case_index[correct]
+    lead=lead_ns[correct]; comp=completion_ns[correct]
+    require((lead>0).all() and (comp>0).all(),'nonpredeadline_correct_alert')
+    hits=np.zeros((n,len(HORIZONS)),dtype=np.int8)
+    for j,h in enumerate(HORIZONS): hits[hit_cases,j]=(lead>=h*MINUTE)
+    out={}
+    for j,h in enumerate(HORIZONS):
+        tp=int(hits[:,j].sum()); fp=len(first)-tp; fn=positive-tp
+        out[str(h)]={'tp':tp,'fp':fp,'fn':fn,**ratios(tp,fp,fn)}
+    info={'D_horizons_to_ARCHIVED_PLAN':out,'clean_case_first_alert_count':int((~case_pos[cases]).sum()),
+          'wrong_interval_first_alert_count':int((case_pos[cases] & (y[first]==0)).sum()),
+          'late_correct_interval_first_alert_count':0,'eligible_cases':n,'observed_first_delay_cases':positive,
+          'observed_clean_cases':n-positive,'case_any_alert_E_PERMISSIVE_NOT_LOCALIZATION':{'alerted_cases':len(first),'fraction':len(first)/n}}
+    lead_info={'correct_target_first_alert_cases':len(correct)}
+    for nm, vals in [('lead_to_archived_plan_minutes',lead/MINUTE),('lead_to_observed_completion_minutes',comp/MINUTE)]:
+        lead_info[nm]= {'median':float(np.median(vals)),'mean':float(np.mean(vals)),'p25':float(np.quantile(vals,.25)),'p75':float(np.quantile(vals,.75))} if len(vals) else None
+    lead_info['count_at_least_h_minutes_before_completion']={str(h):int((comp>=h*MINUTE).sum()) for h in HORIZONS}
+    info['first_correct_alarm_lead_time_DESCRIPTIVE_ONLY']=lead_info
+    return info,alerted,hits
+
+def f1_counts(z):
+    tp,fp,fn=np.moveaxis(z,-1,0)
+    return 2*tp/np.maximum(1,2*tp+fp+fn)
+
+def resample_parent_matrix(z,positive,reps=1200,seed=569):
+    # Same frozen RNG draws, independent count construction. No new model selection.
+    rng=np.random.default_rng(seed); out=np.zeros((reps,z.shape[1]),float)
+    for flag in (False,True):
+        block=z[positive==flag].astype(float); n=len(block)
+        require(n>0,'empty_parent_stratum')
+        for j in range(0,reps,40):
+            w=rng.multinomial(n,np.full(n,1/n),size=min(40,reps-j))
+            out[j:j+len(w)]+=w@block
+    return out
+
+def q95(x):return np.quantile(x,[.025,.975]).tolist()
+
+def evaluate(targets,scores,parents,contracts,*,reps=1200):
+    t=normalize_keys(targets); s=align(t,scores)
+    require(set(t.columns)==set(KEYS+['t0','t_next','next_static_delay','next_archived_plan']),'target schema mismatch')
+    names=NAMES;require(set(contracts)==set(names) and set(s)==set(KEYS+['prob_'+k for k in names]),'model inventory mismatch')
+    for c in ('t0','t_next','next_archived_plan'):t[c]=utc(t[c])
+    require(t[['t0','t_next','next_archived_plan']].notna().all().all(),'missing target timestamps')
+    require(t.tau_ts.ge(t.t0).all() and t.tau_ts.lt(t.t_next).all() and t.tau_ts.lt(t.next_archived_plan).all(),'invalid strict clock')
+    require(((t.tau_ts.astype('int64')-t.t0.astype('int64'))%STEP==0).all(),'off-grid query')
+    require(t.next_static_delay.isin([0,1]).all() and t.next_static_delay.eq(t.t_next.gt(t.next_archived_plan).astype(int)).all(),'label mismatch')
+    y=t.next_static_delay.to_numpy(np.int8);ids,ci=np.unique(t.case_seg.to_numpy(),return_inverse=True);n=len(ids)
+    case_pos=np.bincount(ci,weights=y,minlength=n)>0
+    lead=(t.next_archived_plan-t.tau_ts).astype('int64').to_numpy();comp=(t.t_next-t.tau_ts).astype('int64').to_numpy()
+    require(t.groupby(KEYS[:2])[['t0','t_next','next_archived_plan','next_static_delay']].nunique().eq(1).all().all(),'interval inconsistency')
+    require(t.loc[y==1,KEYS[:2]].drop_duplicates().case_seg.is_unique,'multiple first delay intervals')
+    parents=parents[['case_seg','case:concept:name']].drop_duplicates().copy();require(parents.notna().all().all(),'missing parent identity')
+    parents['case_seg']=parents.case_seg.astype(str);parents['case:concept:name']=parents['case:concept:name'].astype(str);parents=parents.drop_duplicates();require(parents.case_seg.is_unique,'ambiguous parent')
+    pa=parents.set_index('case_seg')['case:concept:name'].reindex(ids);require(pa.notna().all(),'missing query parent')
+    parentids,pi=np.unique(pa.to_numpy(),return_inverse=True);parent_pos=np.zeros(len(parentids),bool);np.logical_or.at(parent_pos,pi,case_pos)
+    order=np.lexsort((t.k_idx.to_numpy(),t.tau_ts.astype('int64').to_numpy(),ci));weights=1/np.bincount(ci)[ci]
+    result={'cohort':{'strict_predeadline_queries':len(t),'positive_queries':int(y.sum()),'negative_queries':int((1-y).sum()),'query_bearing_segments':n,'eligible_intervals':len(t[KEYS[:2]].drop_duplicates()),'positive_intervals':len(t.loc[y==1,KEYS[:2]].drop_duplicates()),'segments_with_positive_query':int(case_pos.sum()),'segments_without_positive_query':int((~case_pos).sum())},'opportunities':{},'models':{},'bootstrap':{},'contrasts':{},'monetary':{},'parent_clusters':len(parentids),'positive_parent_clusters':int(parent_pos.sum()),'replicates':reps,'seed':569,'independent_holdout':False}
+    for h in HORIZONS:
+        hit=np.zeros(n,bool);np.logical_or.at(hit,ci,(y==1)&(lead>=h*MINUTE));result['opportunities'][str(h)]=int(hit.sum())
+    X=np.zeros((n,len(names),12),np.int64)
+    for i,k in enumerate(names):
+        p=s['prob_'+k].to_numpy(float);rec=contracts[k];th=rec['thresholds'];p0=th['primary_snapshot'];p5=th['secondary_D5']
+        ece,bb=calibration(y,p)
+        m={'primary':metric(y,p,p0),'secondary':metric(y,p,p5),'case_equal':metric(y,p,p0,weights),'ECE':ece,'bins':bb,'policies':{}}
+        yes=p>=p0
+        for j,mask in enumerate(((y==1)&yes,(y==0)&yes,(y==1)&~yes)):X[:,i,j]=np.bincount(ci,weights=mask,minlength=n).astype(np.int64)
+        for policy,threshold in [('primary',p0),('D5',p5)]+list(rec.get('budget_thresholds',{}).items()):
+            info,alerted,hits=alarm(y,p,threshold,ci,order,case_pos,lead,comp);info['threshold']=threshold
+            if policy not in ('primary','D5'):
+                frac=info['clean_case_first_alert_count']/info['observed_clean_cases'];info['realized_clean_case_alert_fraction']=frac;info['budget_violated']=bool(frac>float(policy))
+            m['policies'][policy]=info
+            if policy=='D5':
+                X[:,i,3]=hits[:,2];X[:,i,4]=alerted-hits[:,2];X[:,i,5]=case_pos.astype(int)-hits[:,2];X[:,i,6:11]=hits;X[:,i,11]=alerted
+        result['models'][k]=m
+    Z=np.zeros((len(parentids),len(names),12),np.int64);np.add.at(Z,pi,X)
+    matrix=np.column_stack([Z.reshape(len(parentids),-1),np.bincount(pi,minlength=len(parentids))]);del X,Z
+    draws=resample_parent_matrix(matrix,parent_pos,reps=reps);point=matrix.sum(0);sample=draws[:,:-1].reshape(reps,len(names),12);base=point[:-1].reshape(len(names),12)
+    sf=f1_counts(sample[:,:,:6].reshape(reps,len(names),2,3));bf=f1_counts(base[:,:6].reshape(len(names),2,3));labels=('primary_snapshot','D5_first_alarm')
+    for ref,delta_key,ci_key in [(REF,'OC_minus_arm','paired_delta_95pct'),(HOEG,'arm_minus_HOEG','arm_minus_HOEG_95pct')]:
+        ri=names.index(ref);out={}
+        for i,k in enumerate(names):
+            out[k]={}
+            for j,label in enumerate(labels):
+                z=sf[:,ri,j]-sf[:,i,j];d=bf[ri,j]-bf[i,j]
+                if ref==HOEG:z=-z;d=-d
+                out[k][label]={'point_F1':float(bf[i,j]),'F1_95pct':q95(sf[:,i,j]),delta_key:float(d),ci_key:q95(z)}
+        result['bootstrap'][ref]=out
+    gi=names.index(G)
+    for k in ('case_soft_control','primary_soft_full',REF):
+        i=names.index(k);result['contrasts'][G+'_minus_'+k]={label:{'delta':float(bf[gi,j]-bf[i,j]),'paired_delta_95pct':q95(sf[:,gi,j]-sf[:,i,j])} for j,label in enumerate(labels)}
+    for name,(p,e,graded) in SCENARIOS.items():
+        Bval=p*e*(193/13)*48;C=49.5*10/60
+        def utility(v):
+            hits=(.5*v[...,8]+.25*v[...,9]+.25*v[...,10]) if graded else v[...,8]
+            return Bval*hits-C*v[...,11]
+        U=utility(sample);u=utility(base);out={}
+        for i,k in enumerate(names):
+            d=U[:,gi]-U[:,i];out[k]={'net_EUR':float(u[i]),'net_EUR_95pct':q95(U[:,i]),'net_per_1000_EUR':float(u[i]*1000/point[-1]),'net_per_1000_EUR_95pct':q95(U[:,i]*1000/draws[:,-1]),'graph_minus_model_EUR':float(u[gi]-u[i]),'graph_minus_model_EUR_95pct':q95(d),'graph_minus_model_per_1000_EUR_95pct':q95(d*1000/draws[:,-1])}
+        result['monetary'][name]=out
+    return result
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--submission-root',type=Path);p.add_argument('--out-dir',type=Path);p.add_argument('--device',choices=['cpu','cuda'],default='cuda');p.add_argument('--acknowledge-retrospective',action='store_true');p.add_argument('--self-test-code-dir',type=Path);p.add_argument('--verify-only',action='store_true',help='Check full-root byte inventory without model inference')
-    a=p.parse_args()
-    if a.self_test_code_dir:selftest(a.self_test_code_dir);return
-    if a.verify_only:
-        need(a.submission_root is not None,'SUBMISSION_ROOT_REQUIRED')
-        groups,extra=inventories(a.submission_root)
-        need(extra['code']==0 and extra['models']==0,'UNEXPECTED_CODE_OR_MODEL_ENTRY_REVIEW_BEFORE_EXECUTION')
-        print(json.dumps({'status':'PINNED_FULL_ROOT_INVENTORY_PASS','expected_files_matched':sum(map(len,groups.values()))+len(DOC_PINS),'unexpected_entry_counts':extra,'all_entries_allowlisted':not any(extra.values()),'external_evaluator_sha256':digest(Path(__file__)),'manifest_sha256':MANIFEST_PIN,'model_inference':False,'event_rows_parsed':False,'model_assets_deserialized':False,'evaluator_self_digest_not_authentication':True,'release_authorization_claimed':False},indent=2))
-        return
-    need(a.submission_root and a.out_dir and a.acknowledge_retrospective,'EXPLICIT_PATHS_AND_SCOPE_REQUIRED')
-    root=a.submission_root;out=a.out_dir
-    need(not out.exists() and not out.is_symlink() and not out.resolve().is_relative_to(root.resolve()),'OUTPUT_MUST_BE_NEW_AND_EXTERNAL')
-    groups,extra=inventories(root)
-    need(extra['code']==0 and extra['models']==0,'UNEXPECTED_CODE_OR_MODEL_ENTRY_REVIEW_BEFORE_EXECUTION')
-    print(f'{sum(map(len,groups.values()))+len(DOC_PINS)} listed files hash-verified (adapter self-digest is not authentication). Beginning frozen inference.',flush=True)
-    replay,stats,tables=load_modules(root/'code')
-    import torch,pandas as pd
-    need(a.device!='cuda' or torch.cuda.is_available(),'CUDA_UNAVAILABLE')
-    ref=json.loads((root/'code'/'retrospective_aggregates.json').read_text(encoding='utf8'));tables.tables(ref)
-    keys,y,scores,metrics=replay.run(root/'models',torch.device(a.device))
-    print('Frozen replay complete. Checking outcome join and recomputing matched case statistics.',flush=True)
-    # Use the data directory's independently pinned identical copies for the outcome join.
-    queries=pd.read_parquet(root/'data'/'historical_test_queries.parquet',columns=replay.TAU_COLS)
-    events=pd.read_parquet(root/'data'/'historical_test_events.parquet',columns=stats.EVENT_COLS)
-    f=connect(keys,y,scores,queries,events,stats,replay)
-    report,valid=stats.compute(f);tables.tables(report)
-    comparison,per=evaluate_comparison(report,ref,stats,tables)
-    after,extra_after=inventories(root);need(after==groups and extra_after==extra,'INVENTORY_CHANGED')
-    ok=valid==200 and all(all(v[k] for k in ('core_metrics_within_existing_1e_6','primary_and_first_alarm_and_DL_AC_counts_exact','fixed_thresholds_exact')) for v in per.values())
-    summary={'version':'1.0','status':'FROZEN_REPLAY_TO_STATISTICS_CORE_PARITY_PASS' if ok else 'FROZEN_REPLAY_TO_STATISTICS_REVIEW_REQUIRED','scope':'retrospective previously exposed historical TEST, native pseudonym order','expected_files_matched':sum(map(len,groups.values()))+len(DOC_PINS),'unexpected_entry_counts':extra,'all_input_pins_unchanged':True,'cohort':report['cohort'],'core_metric_tolerance':METRIC_TOL,'strict_comparison_tolerance':1e-10,'model_comparison':per,'strict_aggregate_comparison':comparison,'bootstrap_valid_draws':valid,'bootstrap_original_order_used':False,'exact_archived_bootstrap_claimed':False,'row_level_output_written':False,'training_performed':False,'threshold_search':False,'independent_holdout':False,'confidentiality_certified':False,'release_authorization_claimed':False,'device':a.device,'torch':str(torch.__version__)}
-    out.mkdir(parents=True,exist_ok=False)
-    (out/'summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n',encoding='utf8')
-    (out/'computed_aggregates.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')
-    print(summary['status'])
-    if not ok:raise SystemExit(2)
-if __name__=='__main__': main()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--release-dir',required=True);p.add_argument('--scores',required=True);p.add_argument('--out',required=True);a=p.parse_args();root=Path(a.release_dir).resolve();out=Path(a.out).resolve()
+    require(not out.exists() and not out.is_relative_to(root),'write fresh output outside release directory')
+    contracts={}
+    for f in ('context_models','reference_models'):
+        arms=json.loads((root/f/'model_contract.json').read_text(encoding='utf8'))['arms'];require(not set(arms)&set(contracts),'duplicate configuration');contracts.update(arms)
+    res=evaluate(pd.read_parquet(root/'evaluation_targets.parquet'),pd.read_parquet(a.scores),pd.read_parquet(root/'context_events.parquet',columns=['case_seg','case:concept:name']),contracts)
+    with out.open('x',encoding='utf8') as f:json.dump(res,f,indent=2,allow_nan=False)
+    print('Fixed prediction, first-alert, bootstrap and core economic evaluation complete.',flush=True)
+if __name__=='__main__':main()
