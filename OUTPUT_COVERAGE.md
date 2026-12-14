@@ -33,5 +33,5 @@ Previously mapped 28 environments / 29 labels, plus two canonical subgroup table
 | tab:v4419_initial; tab:v4419_target | reference_analysis/development_tables.py | One combined subsystem table, two labels; original subgroup aggregates retained separately (not included here). |
 | tab:toy-event-log | Supplement TeX | Hypothetical event log. |
 
-| tab:canonical_subsystems | subsystem_analysis.py analyze/tables | 90 displayed numeric cells matched archived subgroup summary; matching authorized subsystem events needed for record-level replay. |
-| tab:canonical_target_subsystems | subsystem_analysis.py analyze/tables | 63 displayed numeric cells matched; target grouping is retrospective recall only. |
+| tab:canonical_subsystems | subsystem_analysis.py analyze/tables | 90 displayed numeric cells matched archived subgroup summary; portable record-level replay verified locally using matching private subsystem events; those events are not distributed here. |
+| tab:canonical_target_subsystems | subsystem_analysis.py analyze/tables | 63 displayed numeric cells matched; portable record-level replay verified locally; target grouping is retrospective recall only. |
