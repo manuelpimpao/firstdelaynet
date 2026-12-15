@@ -1,0 +1,3 @@
+# Retained historical aggregate evidence
+
+`development_aggregates.json` contains retained case-centric development aggregates. `historical_display_aggregates.json` contains retained historical counts, development metrics, runtime summaries and teacher epoch history. These are aggregate inputs for the historical table and figure generators, not row-level source data or newly executed experiments. The original descriptive boxplot remains a retained manuscript asset rather than a regenerated case-level distribution. Do not mix the historical development and canonical TEST protocols. No fresh fitting or new timing measurements are implied.

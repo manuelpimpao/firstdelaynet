@@ -1,0 +1,249 @@
+{
+  "schema": "historical_display_aggregates_v1",
+  "category_counts": {
+    "Transport events": 362971,
+    "Administration events": 671386,
+    "User-entry events": 51452,
+    "Problem events": 104
+  },
+  "cohorts": {
+    "TRAIN": {
+      "queries": 225267,
+      "positive_queries": 52769,
+      "segments": 44562,
+      "intervals": 104114,
+      "positive_intervals": 14102,
+      "clean_segments": 30460
+    },
+    "TEST": {
+      "queries": 70444,
+      "positive_queries": 18177,
+      "segments": 13983,
+      "intervals": 30351,
+      "positive_intervals": 4500,
+      "clean_segments": 9483
+    }
+  },
+  "matched_development": {
+    "FirstDelayNet-Case": {
+      "snapshot": {
+        "tp": 3358,
+        "fp": 751,
+        "fn": 1403
+      },
+      "D5": {
+        "tp": 723,
+        "fp": 494,
+        "fn": 672
+      },
+      "mean_AP": 0.8388233350778355
+    },
+    "FirstDelayNet-Multiview": {
+      "snapshot": {
+        "tp": 3526,
+        "fp": 862,
+        "fn": 1235
+      },
+      "D5": {
+        "tp": 804,
+        "fp": 469,
+        "fn": 591
+      },
+      "mean_AP": 0.8732686973916608
+    },
+    "FirstDelayNet": {
+      "snapshot": {
+        "tp": 3707,
+        "fp": 1055,
+        "fn": 1054
+      },
+      "D5": {
+        "tp": 816,
+        "fp": 519,
+        "fn": 579
+      },
+      "mean_AP": 0.8719603359068655
+    },
+    "Task-adapted HOEG": {
+      "snapshot": {
+        "tp": 3504,
+        "fp": 1042,
+        "fn": 1257
+      },
+      "D5": {
+        "tp": 688,
+        "fp": 583,
+        "fn": 707
+      },
+      "mean_AP": 0.8243390478899645
+    }
+  },
+  "runtime_comparison": {
+    "Observed + context stats": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 12.420499999734602,
+      "median_512": 279.0733000001637,
+      "throughput_512": 1835.5697129184055
+    },
+    "FirstDelayNet-Case": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 22.901100000126462,
+      "median_512": 336.26959999992323,
+      "throughput_512": 1502.4131631108996
+    },
+    "FirstDelayNet-Multiview": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 25.689600000077917,
+      "median_512": 337.2852999996212,
+      "throughput_512": 1601.5286925021194
+    },
+    "FirstDelayNet-Stats": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 27.417199999945296,
+      "median_512": 337.4676999997064,
+      "throughput_512": 1561.494616289702
+    },
+    "FirstDelayNet-Subsystem": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 26.93460000000414,
+      "median_512": 339.42260000003444,
+      "throughput_512": 1503.2110290436071
+    },
+    "FirstDelayNet-Teacher": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 2891.1372999996274,
+      "median_512": 3112.5529999999344,
+      "throughput_512": 162.94380732166613
+    },
+    "FirstDelayNet": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 2751.8112000002475,
+      "median_512": 3243.45059999996,
+      "throughput_512": 157.31726120652493
+    },
+    "Task-adapted HOEG": {
+      "samples_1": 15,
+      "samples_512": 15,
+      "median_1": 2787.8209999998944,
+      "median_512": 4281.736599999931,
+      "throughput_512": 120.48217928241219
+    }
+  },
+  "runtime_reuse": {
+    "1": {
+      "original_samples": 15,
+      "reused_samples": 15,
+      "original": 2984.4514000001254,
+      "reused": 27.871499999946536,
+      "p95": 31.838919999836435,
+      "speedup": 106.18395260112655,
+      "throughput": 34.9643177483517
+    },
+    "32": {
+      "original_samples": 15,
+      "reused_samples": 15,
+      "original": 2913.601100000051,
+      "reused": 53.155600000081904,
+      "p95": 57.295000000067375,
+      "speedup": 55.047589257531406,
+      "throughput": 601.4439918434595
+    },
+    "128": {
+      "original_samples": 15,
+      "reused_samples": 15,
+      "original": 3263.1264000001465,
+      "reused": 147.92560000023514,
+      "p95": 164.43849999982376,
+      "speedup": 21.043044045571897,
+      "throughput": 873.9764233936246
+    },
+    "512": {
+      "original_samples": 15,
+      "reused_samples": 15,
+      "original": 3548.306799999864,
+      "reused": 464.0098999998372,
+      "p95": 531.7929100000583,
+      "speedup": 7.528457881657236,
+      "throughput": 1079.7824086603646
+    }
+  },
+  "teacher": {
+    "scope": "TRAIN fit and early-stop selection only, not independent evaluation",
+    "fit_queries": 67471,
+    "early_stop_queries": 12313,
+    "selected_epoch": 5,
+    "history": [
+      {
+        "epoch": 1,
+        "fit_bce": 0.21598079687167485,
+        "stop_bce": 0.2019901616570076,
+        "stop_AP": 0.8178820741814922,
+        "stop_weighted_AP": 0.6235495208591243,
+        "stop_AUROC": 0.9028613604581573
+      },
+      {
+        "epoch": 2,
+        "fit_bce": 0.17437811061502448,
+        "stop_bce": 0.21563196090282674,
+        "stop_AP": 0.8456358427328885,
+        "stop_weighted_AP": 0.6743163711153867,
+        "stop_AUROC": 0.9193309026334527
+      },
+      {
+        "epoch": 3,
+        "fit_bce": 0.1606708206717356,
+        "stop_bce": 0.17429512483107878,
+        "stop_AP": 0.8531145132252295,
+        "stop_weighted_AP": 0.712694967897658,
+        "stop_AUROC": 0.9239753754223154
+      },
+      {
+        "epoch": 4,
+        "fit_bce": 0.15533561220054204,
+        "stop_bce": 0.1806222934379763,
+        "stop_AP": 0.8516925023854505,
+        "stop_weighted_AP": 0.6954176964759458,
+        "stop_AUROC": 0.92028061379713
+      },
+      {
+        "epoch": 5,
+        "fit_bce": 0.1499515655112152,
+        "stop_bce": 0.16276177218852075,
+        "stop_AP": 0.8645662009049263,
+        "stop_weighted_AP": 0.7268307761611011,
+        "stop_AUROC": 0.9294556393327978
+      },
+      {
+        "epoch": 6,
+        "fit_bce": 0.1463305579401341,
+        "stop_bce": 0.19751810076084106,
+        "stop_AP": 0.8447852174890776,
+        "stop_weighted_AP": 0.6799802987089907,
+        "stop_AUROC": 0.9218264952461876
+      },
+      {
+        "epoch": 7,
+        "fit_bce": 0.14315709262704876,
+        "stop_bce": 0.1856943700951306,
+        "stop_AP": 0.8527090526226493,
+        "stop_weighted_AP": 0.7112242713735445,
+        "stop_AUROC": 0.9238117632550871
+      },
+      {
+        "epoch": 8,
+        "fit_bce": 0.14096699911145139,
+        "stop_bce": 0.2082391080453946,
+        "stop_AP": 0.8451059475850283,
+        "stop_weighted_AP": 0.6733501053461317,
+        "stop_AUROC": 0.9203471065931917
+      }
+    ]
+  }
+}
